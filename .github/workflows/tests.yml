@@ -13,5 +13,13 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
+      - name: Prepare disposable CI configuration
+        run: |
+          cp .env.example .env
+          python - <<'PY'
+          import pathlib, secrets
+          p = pathlib.Path('.env')
+          p.write_text(p.read_text().replace('REPLACE_WITH_RANDOM_TOKEN', secrets.token_urlsafe(32)))
+          PY
       - run: docker compose config --quiet
       - run: docker compose build

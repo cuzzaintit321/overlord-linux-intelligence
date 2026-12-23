@@ -3,13 +3,34 @@ services:
     build: .
     container_name: overlord
     restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,size=64m
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: "1.0"
     ports:
       - "127.0.0.1:8282:8282"
     environment:
       OVERLORD_TOKEN: "${OVERLORD_TOKEN:?Set OVERLORD_TOKEN in .env}"
+      OVERLORD_DB: "${OVERLORD_DB:-/srv/overlord/data/overlord.db}"
+      OVERLORD_LOG_LEVEL: "${OVERLORD_LOG_LEVEL:-INFO}"
+      OVERLORD_ALLOWED_ORIGINS: "${OVERLORD_ALLOWED_ORIGINS:-}"
+      OVERLORD_COLLECT_INTERVAL: "${OVERLORD_COLLECT_INTERVAL:-2}"
     volumes:
       - overlord-data:/srv/overlord/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8282/healthz', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     # Containers are isolated. Host systemd and host Docker CLI will not be visible.
     # Run the Python version directly on the host for full host-level telemetry.
+
 volumes:
   overlord-data:

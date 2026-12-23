@@ -1,8 +1,20 @@
 # ◈ OVERLORD — Linux Infrastructure Intelligence
 
+[![Automated checks](https://github.com/cuzzaintit321/overlord-linux-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/cuzzaintit321/overlord-linux-intelligence/actions/workflows/tests.yml)
+
 ![OVERLORD Linux Intelligence cover](assets/overlord-cover.png)
 
 A runnable, local-first Linux control center built with FastAPI, psutil, SQLite, WebSockets, and vanilla JavaScript. **Version 1** includes live CPU and RAM charts, process inspection, systemd read-only inventory, Docker container read-only inventory, disk and network inspection, local threshold alerts, event timeline, point-in-time metadata snapshots, REST API, and data export. Responsive dark UI. No Node tooling required.
+
+## Engineering overview
+
+A single-host observation layer that collects Linux resource metrics and service/container inventory, exposes read-only API operations and streams updates to a browser. Host-native deployment and container-isolated deployment report different telemetry scopes.
+
+**Source map**
+
+- [`app`](app) — Collector, API and browser interface.
+- [`docker-compose.yml`](docker-compose.yml) — Container configuration.
+- [`tests`](tests) — Regression suite.
 
 ## Run on Fedora or Ubuntu (recommended: host-native)
 

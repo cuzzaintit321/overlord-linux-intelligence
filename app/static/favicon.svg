@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OVERLORD icon">
+  <rect width="64" height="64" rx="14" fill="#070c16"/>
+  <path d="M32 10L54 32L32 54L10 32Z" fill="none" stroke="#78f9cb" stroke-width="5"/>
+  <circle cx="32" cy="32" r="8" fill="#63c9ff"/>
+</svg>
